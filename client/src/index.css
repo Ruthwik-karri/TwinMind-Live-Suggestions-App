@@ -1,0 +1,304 @@
+:root {
+  --bg: #08101d;
+  --panel: #0f182a;
+  --border: #223454;
+  --text: #edf4ff;
+  --muted: #9baed1;
+  --blue: #6aa7ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: Inter, system-ui, sans-serif;
+  background: linear-gradient(180deg, #060b13 0%, #0a1220 100%);
+  color: var(--text);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.app-shell {
+  height: 100vh;
+  overflow: hidden;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar,
+.panel,
+.modal-card,
+.drawer-card,
+.helper-card,
+.suggestion-card,
+.chat-message {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 16px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  flex-shrink: 0;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.topbar p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.topbar-actions,
+.toolbar-row,
+.suggestions-toolbar,
+.modal-actions,
+.drawer-header,
+.chat-input-row,
+.mic-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.toolbar-row {
+  margin-bottom: 14px;
+  flex-shrink: 0;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.panel {
+  min-height: 0;
+  height: 100%;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: #a8bce0;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.helper-card {
+  padding: 14px;
+  line-height: 1.55;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.transcript-box,
+.batch-list,
+.chat-box {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-radius: 12px;
+}
+
+.transcript-line {
+  margin-bottom: 12px;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.time {
+  color: var(--muted);
+  margin-right: 8px;
+}
+
+.suggestion-card {
+  width: 100%;
+  text-align: left;
+  padding: 14px;
+  margin-bottom: 12px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.suggestion-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.suggestion-preview {
+  margin-top: 8px;
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+.score-line {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.batch-footer {
+  text-align: center;
+  color: var(--muted);
+  margin: 8px 0 18px;
+}
+
+.chat-message {
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.chat-role {
+  font-size: 12px;
+  color: #a8bce0;
+  margin-bottom: 8px;
+}
+
+.chat-text {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #09111f;
+  color: var(--text);
+}
+
+.textarea {
+  min-height: 160px;
+  resize: vertical;
+  margin-bottom: 14px;
+}
+
+.primary-btn,
+.ghost-btn,
+.mic-btn {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.primary-btn {
+  background: var(--blue);
+  color: #03111f;
+  font-weight: 700;
+}
+
+.ghost-btn {
+  background: #101827;
+  color: var(--text);
+}
+
+.mic-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  background: #6aa7ff;
+  color: #07111d;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.mic-btn.recording {
+  background: #ef4444;
+  color: #fff;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.modal-overlay,
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-card {
+  width: min(520px, 92vw);
+  padding: 22px;
+}
+
+.drawer-card {
+  width: min(760px, 95vw);
+  max-height: 90vh;
+  overflow: auto;
+  padding: 22px;
+}
+
+.checkbox-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+@media (max-width: 1100px) {
+  html,
+  body,
+  #root {
+    overflow: auto;
+  }
+
+  .app-shell {
+    height: auto;
+    overflow: auto;
+  }
+
+  .grid-3 {
+    grid-template-columns: 1fr;
+    overflow: visible;
+  }
+
+  .panel {
+    height: 70vh;
+  }
+}
