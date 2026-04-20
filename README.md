@@ -1,3 +1,6 @@
+<img width="1910" height="922" alt="image" src="https://github.com/user-attachments/assets/c650366c-90b3-47cc-82e7-633b91415ec6" />
+
+
 # TwinMind Live Suggestions App
 
 ## Overview
